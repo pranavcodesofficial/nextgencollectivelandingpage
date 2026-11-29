@@ -152,26 +152,24 @@ function BehindTheBuild() {
   const vid = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false);
   const [blocked, setBlocked] = useState(false);
-  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const tryPlay = () => {
     const v = vid.current; if (!v) return;
     v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
     const p = v.play();
-    if (p) p.then(() => setBlocked(false)).catch(() => setBlocked(true));
+    if (p) p.then(() => setBlocked(false)).catch(() => setTimeout(() => setBlocked(!!vid.current?.paused), 400));
   };
   useEffect(() => { if (inView) setArmed(true); }, [inView]);
   useEffect(() => {
     const v = vid.current; if (!v || !armed) return;
     if (!inView) { v.pause(); return; }
-    if (reduce) { setBlocked(true); return; }
     tryPlay();
-  }, [inView, armed, reduce]);
+  }, [inView, armed]);
   return (
     <Reveal className="mt-10">
       <div ref={ref} className="card-dark grid items-center gap-5 !p-4 md:grid-cols-[260px_1fr] md:!p-6">
         <div className="relative mx-auto w-[220px] overflow-hidden rounded-[22px] border border-white/10 md:w-full">
-          <video ref={vid} src={armed ? config.host.video : undefined} muted autoPlay={!reduce} loop playsInline preload="metadata" poster={config.host.videoPoster} width={540} height={960}
-            onPlaying={() => setBlocked(false)} className="aspect-[9/16] w-full object-cover" aria-label="Pranav at work building AI systems">
+          <video ref={vid} src={armed ? config.host.video : undefined} muted autoPlay loop playsInline preload="metadata" poster={config.host.videoPoster} width={540} height={960}
+            onPlaying={() => setBlocked(false)} onPause={() => { if (inView) setTimeout(() => setBlocked(!!vid.current?.paused), 400); }} className="aspect-[9/16] w-full object-cover" aria-label="Pranav at work building AI systems">
           </video>
           {blocked && (
             <button type="button" onClick={tryPlay} aria-label="Play video" className="absolute inset-0 grid place-items-center bg-black/25">
