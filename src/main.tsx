@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import { captureUtms, initPixel, RouteTracker, ToastProvider } from "./lib";
 import { ContactPage, Landing, Privacy, RefundPolicy, Terms, ThankYou } from "./pages";
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <ToastProvider>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <RouteTracker />
+        <Analytics />
         <Routes>
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/privacy" element={<Privacy />} />
