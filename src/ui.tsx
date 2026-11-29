@@ -95,7 +95,21 @@ export function NamePlate({ className = "" }: { className?: string }) {
     <div className={`glass rounded-2xl px-4 py-2.5 ${className}`}>
       <p className="text-base font-extrabold text-white">{config.host.name} {config.host.verified && <Verified />}</p>
       <p className="text-xs text-white/85">{config.host.shortTitle}</p>
+      <a href={igUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-white hover:underline">
+        <InstagramIcon className="h-3.5 w-3.5" /> @{config.host.instagram}
+        {config.host.instagramFollowers && <span className="font-medium text-white/70">· {config.host.instagramFollowers} followers</span>}
+      </a>
     </div>
+  );
+}
+
+export const igUrl = `https://instagram.com/${config.host.instagram}`;
+
+export function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
 

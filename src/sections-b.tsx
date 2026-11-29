@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { config } from "./config";
 import { dayShort, fmtDate, inr, timeShort, useInView, usePricing, Reveal } from "./lib";
-import { A, CountdownBoxes, CountdownLine, CtaButton, NamePlate, Placeholder, SectionHead, TrustChips } from "./ui";
+import { A, CountdownBoxes, CountdownLine, CtaButton, InstagramIcon, NamePlate, Placeholder, igUrl, SectionHead, TrustChips } from "./ui";
 
 /* ═════════════════════ GLOBAL · DEV BANNER ═════════════════════ */
 export function DevBanner() {
@@ -109,8 +109,22 @@ export function Mentor() {
               </ul>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <span className="chip !py-2"><img src="/brand/accord-white.png" alt="" width={18} height={18} className="h-[18px] w-auto" /> Founder, Accord HQ</span>
-                <a href={`https://instagram.com/${config.host.instagram}`} target="_blank" rel="noopener noreferrer" className="chip !py-2 hover:border-white/40">📸 @{config.host.instagram}</a>
               </div>
+              <a href={igUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#5B8CFF]/60 px-5 text-sm font-bold text-white transition hover:bg-white/5 sm:w-auto">
+                <InstagramIcon /> @{config.host.instagram} <span aria-hidden>→</span>
+              </a>
+              {config.host.reels.length === 3 && (
+                <ul className="mt-5 grid grid-cols-3 gap-2.5">
+                  {config.host.reels.map((r, i) => (
+                    <li key={r.url}>
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border border-white/10" aria-label={`Watch reel ${i + 1} on Instagram`}>
+                        <img src={r.img} alt="" loading="lazy" decoding="async" className="aspect-[9/16] w-full object-cover transition group-hover:scale-105" />
+                        <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/20"><span className="grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white">▶</span></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
             {config.stats.length > 2 && (
               <div className="mt-6 grid grid-cols-3 gap-2">
@@ -377,7 +391,10 @@ export function Footer() {
             </span>
           ))}
         </nav>
-        <p className="mt-4 text-xs text-ink-muted-dark">© 2026 {config.brand}. All rights reserved.</p>
+        <a href={igUrl} target="_blank" rel="noopener noreferrer" aria-label={`${config.brand} founder on Instagram`} className="mx-auto mt-2 inline-flex min-h-[44px] items-center gap-2 px-2 text-sm font-bold text-ink-muted-dark hover:text-white">
+          <InstagramIcon /> @{config.host.instagram}
+        </a>
+        <p className="mt-2 text-xs text-ink-muted-dark">© 2026 {config.brand}. All rights reserved.</p>
         <p className="mx-auto mt-4 max-w-md text-[11px] leading-relaxed text-ink-muted-dark/80">{DISCLAIMER}</p>
       </div>
     </footer>

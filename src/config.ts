@@ -35,6 +35,9 @@ export const config = {
     title: "Founder of Accord HQ, NextGen Collective",
     shortTitle: "Founder, Accord HQ · NextGen Collective",
     instagram: "pranavanandd",
+    instagramFollowers: "" as string, // e.g. "12.4K" – real number only; empty hides the count
+    // Reel thumbnails in /public/ig/ + their URLs. Empty list hides the grid.
+    reels: [] as { img: string; url: string }[], // e.g. { img: "/ig/reel1.jpg", url: "https://www.instagram.com/reel/..." }
     verified: true,
     photo: "/img/pranav-hero.webp",
     portrait: "/img/pranav-portrait.webp",
