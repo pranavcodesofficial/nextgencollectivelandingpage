@@ -27,9 +27,9 @@ const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
 <rect x="60" y="168" width="250" height="40" rx="20" fill="#E5484D"/>
 <circle cx="84" cy="188" r="6" fill="#fff"/>
 <text x="100" y="195" font-family="Helvetica, Arial" font-weight="800" font-size="19" letter-spacing="1.5" fill="#fff" stroke="#fff" stroke-width=".5">LIVE · IN TAMIL</text>
-<text x="60" y="282" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#fff" stroke="#fff" stroke-width="1.6">Start 2027 by</text>
-<text x="60" y="352" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#fff" stroke="#fff" stroke-width="1.6">making <tspan fill="#FFC21A" stroke="#FFC21A">money</tspan></text>
-<text x="60" y="422" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6">with AI</text>
+<text x="60" y="282" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#fff" stroke="#fff" stroke-width="1.6">Start 2027 with</text>
+<text x="60" y="352" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#fff" stroke="#fff" stroke-width="1.6">a <tspan fill="#FFC21A" stroke="#FFC21A">side income</tspan></text>
+<text x="60" y="422" font-family="Helvetica, Arial" font-weight="800" font-size="62" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6">built on AI</text>
 <rect x="60" y="468" width="470" height="76" rx="38" fill="url(#gold)"/>
 <text x="295" y="517" text-anchor="middle" font-family="Helvetica, Arial" font-weight="800" font-size="28" fill="#1A1205" stroke="#1A1205" stroke-width=".8">Sat, 5 Dec · 6:30 PM IST</text>
 <text x="60" y="590" font-family="Helvetica, Arial" font-weight="800" font-size="24" fill="#DDE8FF">Made for beginners</text>
