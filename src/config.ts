@@ -25,7 +25,7 @@ export const config = {
   supportWhatsApp: "+91 79044 77409",
   supportEmail: "founder@accordhq.in",
   // Set VITE_META_PIXEL_ID in Vercel env vars (or .env). Empty → pixel fully disabled, no requests.
-  metaPixelId: (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() ?? "",
+  metaPixelId: (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || "1483560953739843",
   eventName: "NextGen Collective Live AI Masterclass",
   refundDays: 7 as number | null, // set to null to hide the guarantee section
   bonusWorth: null as number | null, // optional "worth ₹X" on the live-attendee bonus card
