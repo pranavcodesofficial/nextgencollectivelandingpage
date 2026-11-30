@@ -32,13 +32,14 @@ export function Hero() {
 
           <ul className="mb-5 flex flex-wrap gap-2">
             <li className="chip">🎙 Live in <span className="text-gold">Tamil</span></li>
+            <li className="chip">🎓 Students &amp; professionals</li>
             <li className="chip">🌱 Beginner friendly</li>
             <li className="chip">⏱ {config.durationLabel.replace(" hours", "-hour")} masterclass</li>
           </ul>
 
           <h1 className="h1 md:!text-[60px]">Start 2027 by making <A>money with AI</A></h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted-dark md:text-lg">
-            Learn to build AI systems that businesses pay for — and <b className="text-white">build a side income</b>. Bonus: the same skills <b className="text-white">future-proof your job</b>. No coding, no experience needed. Taught in Tamil.
+            Learn to build AI systems that businesses pay for — and <b className="text-white">build a side income while you study or work</b>. Bonus: the same skills <b className="text-white">future-proof your career</b>. No coding, no experience needed. Taught in Tamil.
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
@@ -125,14 +126,15 @@ function HostCard() {
 /* ═════════════════════ S2 · BE HONEST ═════════════════════ */
 export function BeHonest() {
   const items = [
-    ["😟", "Stuck with one income source?", "Layoffs and price rises don't send a warning. One pay cheque leaves you exposed."],
+    ["😟", "Stuck with one income source?", "Layoffs and price rises don't send a warning. One pay cheque — or pocket money — leaves you exposed."],
     ["🔁", "Your 9–5 isn't building wealth?", "Your job pays the bills, but it isn't giving you the freedom you want."],
+    ["🎓", "Degree, but no real skill?", "College teaches theory. Businesses pay for skills you can actually use — and nobody's teaching those."],
     ["🎯", <>Want a <i>real</i> side income?</>, "Not random gigs — a skill businesses actually pay for, that you control."],
   ] as const;
   return (
     <section className="section section-light">
       <div className="wrap">
-        <SectionHead light kicker="Be honest with yourself" title={<>Is your monthly salary your <A>only safety net?</A></>} sub="If any of these sound familiar, this webinar was built for you." />
+        <SectionHead light kicker="Be honest with yourself" title={<>Is your salary or pocket money your <A>only income?</A></>} sub="If any of these sound familiar, this webinar was built for you." />
         <div className="space-y-3">
           {items.map(([e, t, b], i) => (
             <Reveal key={i} className="card-light">
