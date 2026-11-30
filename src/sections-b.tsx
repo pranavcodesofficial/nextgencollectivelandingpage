@@ -403,10 +403,7 @@ export function Footer() {
             </span>
           ))}
         </nav>
-        <a href={igUrl} target="_blank" rel="noopener noreferrer" aria-label={`${config.brand} founder on Instagram`} className="mx-auto mt-2 inline-flex min-h-[44px] items-center gap-2 px-2 text-sm font-bold text-ink-muted-dark hover:text-white">
-          <InstagramIcon /> @{config.host.instagram}
-        </a>
-        <p className="mt-2 text-xs text-ink-muted-dark">© 2026 {config.brand}. All rights reserved.</p>
+        <p className="mt-4 text-xs text-ink-muted-dark">© 2026 {config.brand}. All rights reserved.</p>
         <p className="mx-auto mt-4 max-w-md text-[11px] leading-relaxed text-ink-muted-dark/80">{DISCLAIMER}</p>
       </div>
     </footer>
