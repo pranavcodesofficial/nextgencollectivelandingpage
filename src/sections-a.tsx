@@ -57,7 +57,7 @@ export function Hero() {
               <>
                 <span className="text-[44px] font-extrabold leading-none text-[#FFD23F]">{inr(price)}</span>
                 {nextPrice && <s className="text-xl font-bold text-ink-muted-dark/80">{inr(nextPrice)}</s>}
-                <span className="text-xs font-bold text-ink-muted-dark">Final day of early bird</span>
+                <span className="flex w-full flex-col text-center text-xs font-bold leading-tight text-ink-muted-dark sm:w-auto sm:text-left">Final day of early bird<span className="mt-0.5 font-semibold opacity-80">(extended due to popular demand)</span></span>
               </>
             ) : (
               <span className="text-[44px] font-extrabold leading-none text-white">{inr(price)}</span>
