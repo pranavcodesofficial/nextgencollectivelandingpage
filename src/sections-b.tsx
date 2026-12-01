@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { config } from "./config";
-import { fmtDate, inr, timeShort, useInView, usePricing, Reveal } from "./lib";
+import { dayShort, fmtDate, inr, timeShort, useInView, usePricing, Reveal } from "./lib";
 import { A, CountdownBoxes, CountdownLine, CtaButton, InstagramIcon, NamePlate, Placeholder, igUrl, SectionHead, TrustChips } from "./ui";
 
 /* ═════════════════════ GLOBAL · DEV BANNER ═════════════════════ */
@@ -13,18 +13,18 @@ export function DevBanner() {
 /* ═════════════════════ GLOBAL · ANNOUNCEMENT BAR ═════════════════════ */
 export function AnnouncementBar() {
   const { early, price, nextPrice, nextDay } = usePricing();
-  const Y = "font-extrabold text-[#FFD23F]";
+  const Y = "font-extrabold";
   return (
-    <div className="sticky top-0 z-40 whitespace-nowrap border-b border-white/10 bg-[#0A1230] px-3 py-2 text-center text-[11px] font-semibold leading-snug text-white md:static md:text-xs">
+    <div className="sticky top-0 z-40 whitespace-nowrap px-3 py-2 text-center text-[11px] font-bold leading-snug text-on-gold md:static md:text-xs" style={{ background: "linear-gradient(180deg,#FFE47A,#FFD23F)" }}>
       {early ? (
         <>
           <span className="hidden sm:inline">Early bird extended by popular demand · </span>
           <span className="sm:hidden">Early bird extended · </span>
-          {nextPrice && <s className="text-white/45">{inr(nextPrice)}</s>} <span className={Y}>{inr(config.price)}</span> till 11:59 PM tonight
+          {nextPrice && <s className="opacity-50">{inr(nextPrice)}</s>} <span className={Y}>{inr(config.price)}</span> till 11:59 PM tonight
           {nextPrice && <span className="hidden sm:inline"> · From {nextDay}: <span className={Y}>{inr(nextPrice)}</span></span>}
         </>
       ) : (
-        <>Early bird has ended · Seats now <span className={Y}>{inr(price)}</span></>
+        <>🔴 Live on {dayShort()} · Grab your seat at <span className={Y}>{inr(price)}</span></>
       )}
     </div>
   );
