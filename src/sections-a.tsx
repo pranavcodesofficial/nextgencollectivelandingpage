@@ -5,10 +5,9 @@ import { A, Check, CountdownLine, Cross, CtaButton, NamePlate, Placeholder, Sect
 
 /* ═════════════════════ S1 · HERO ═════════════════════ */
 export function Hero() {
-  const { price, text, earlyBirdClosed } = usePricing();
+  const { price, text, earlyBirdClosed, early, nextPrice } = usePricing();
   const showSeats = config.seatsCap != null && config.seatsTaken != null;
   const pct = showSeats ? Math.min(100, Math.round((config.seatsTaken! / config.seatsCap!) * 100)) : 0;
-  const off = config.regularPrice ? Math.round((1 - price / config.regularPrice) * 100) : 0;
 
   return (
     <header className="section-hero relative overflow-hidden px-4 pb-14 pt-5 md:pb-20">
@@ -48,23 +47,25 @@ export function Hero() {
             <InfoCard icon="💻" label="WHERE" value={config.platform} wide />
           </div>
 
-          {!earlyBirdClosed && (
+          {early && (
             <p className="mt-6 text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] font-extrabold tracking-[2px] text-gold">⚡ EARLY-BIRD PRICE</span>
             </p>
           )}
-          <div className={`${earlyBirdClosed ? "mt-6" : "mt-2"} flex flex-wrap items-center justify-center gap-3 md:justify-start`}>
-            <span className="accent text-[44px] font-extrabold leading-none">{inr(price)}</span>
-            {config.regularPrice && (
+          <div className={`${early ? "mt-2" : "mt-6"} flex flex-wrap items-center justify-center gap-3 md:justify-start`}>
+            {early ? (
               <>
-                <s className="text-xl font-bold text-ink-muted-dark/80">{inr(config.regularPrice)}</s>
-                <span className="rounded-lg bg-success px-2.5 py-1 text-sm font-extrabold text-navy">{off}% OFF</span>
+                <span className="text-[44px] font-extrabold leading-none text-[#FFD23F]">{inr(price)}</span>
+                {nextPrice && <s className="text-xl font-bold text-ink-muted-dark/80">{inr(nextPrice)}</s>}
+                <span className="text-xs font-bold text-ink-muted-dark">Final day of early bird</span>
               </>
+            ) : (
+              <span className="text-[44px] font-extrabold leading-none text-white">{inr(price)}</span>
             )}
           </div>
 
           <div className="mt-5" id="hero-cta-wrap">
-            <CtaButton label={`Book My Seat for ${inr(price)} →`} />
+            <CtaButton label={early ? `Claim my ${inr(price)} seat →` : `Book my seat · ${inr(price)} →`} />
           </div>
           <TrustChips className="mt-4 !justify-start" />
 

@@ -6,6 +6,9 @@
 export type Stat = { value: string; label: string };
 export type Testimonial = { quote: string; name: string; role: string; photo: string };
 
+/** THE early-bird deadline (IST). Change it here only – countdown, bar, prices and CTAs all follow it. */
+export const EARLY_BIRD_DEADLINE = "2026-12-02T23:59:59+05:30";
+
 export const config = {
   brand: "NextGen Collective",
   webinarTitle: "Start a side income by building AI systems",
@@ -16,8 +19,8 @@ export const config = {
   language: "Tamil",
   price: 199,
   regularPrice: null as number | null, // only set if a real higher price exists and will actually be charged later
-  earlyBirdEndsISO: "2026-12-01T23:59:00+05:30", // countdown target (Tue 1 Dec, 11:59 PM IST)
-  priceAfterEarlyBird: null as number | null, // e.g. 299 – once decided. Null → "Early bird closed" after 1 Dec
+  earlyBirdEndsISO: EARLY_BIRD_DEADLINE, // set via the constant above
+  priceAfterEarlyBird: 299 as number | null, // e.g. 299 – once decided. Null → "Early bird closed" after 1 Dec
   seatsCap: null as number | null, // e.g. 300 – enables the "seats left" bar only when set
   seatsTaken: null as number | null, // update manually; bar hidden if null
   paymentUrl: "https://rzp.io/rzp/oadpT0k", // Razorpay Payment Page – every CTA reads this (RAZORPAY_URL below)

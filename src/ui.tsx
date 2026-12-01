@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { config, RAZORPAY_URL } from "./config";
-import { inr, track, useCountdown, usePricing, useToast, withUtms, Reveal } from "./lib";
+import { track, useCountdown, usePricing, useToast, withUtms, Reveal } from "./lib";
 
 /* ───────── CTA: the ONLY component that opens the payment link ───────── */
 export function CtaButton({ label, small = false, className = "", id }: { label: string; small?: boolean; className?: string; id?: string }) {
   const toast = useToast();
+  const { price } = usePricing();
   const onClick = () => {
     if (!RAZORPAY_URL) {
       console.log("[CTA] payment link not set");
@@ -14,7 +15,7 @@ export function CtaButton({ label, small = false, className = "", id }: { label:
     }
     const dest = withUtms(RAZORPAY_URL);
     // Fire InitiateCheckout first; give the beacon a moment before leaving (same tab, no new window).
-    if (track("InitiateCheckout", { value: config.price, currency: "INR" })) setTimeout(() => window.location.assign(dest), 150);
+    if (track("InitiateCheckout", { value: price, currency: "INR" })) setTimeout(() => window.location.assign(dest), 150);
     else window.location.assign(dest);
   };
   return (
@@ -27,12 +28,12 @@ export function CtaButton({ label, small = false, className = "", id }: { label:
 
 /* ───────── Countdown line ───────── */
 export function CountdownLine({ className = "" }: { className?: string }) {
-  const { text, earlyBirdClosed, done, price } = usePricing();
+  const { text, earlyBirdClosed, done } = usePricing();
   if (earlyBirdClosed) return <p className={`text-center text-sm font-bold ${className}`}>⏳ Early bird closed</p>;
-  if (done) return <p className={`text-center text-sm font-bold ${className}`}>Current price: {inr(price)}</p>;
+  if (done) return null; // deadline passed → countdown disappears
   return (
     <p className={`text-center text-sm ${className}`}>
-      ⏳ Early-bird price of <b>{inr(config.price)}</b> ends in <b className="tabular-nums">{text}</b>
+      ⏳ Early bird ends in <b className="tabular-nums">{text}</b>
     </p>
   );
 }
@@ -40,8 +41,11 @@ export function CountdownLine({ className = "" }: { className?: string }) {
 export function CountdownBoxes() {
   const { d, h, m, s, done } = useCountdown();
   const items: [number, string][] = [[d, "DAYS"], [h, "HRS"], [m, "MIN"], [s, "SEC"]];
+  if (done) return null; // deadline passed → countdown disappears
   return (
-    <div className={`grid grid-cols-4 gap-2 ${done ? "opacity-60" : ""}`} role="timer" aria-label={`Early bird ends in ${d} days ${h} hours ${m} minutes`}>
+    <>
+    <p className="mb-2 text-center text-[11px] font-extrabold tracking-[2px] text-ink-muted-dark">EARLY BIRD ENDS IN</p>
+    <div className="grid grid-cols-4 gap-2" role="timer" aria-label={`Early bird ends in ${d} days ${h} hours ${m} minutes`}>
       {items.map(([v, l]) => (
         <div key={l} className="rounded-2xl border border-white/10 bg-navy p-2.5 text-center shadow-[inset_0_0_0_1px_rgba(255,210,63,.15)]">
           <div className="accent text-3xl font-extrabold tabular-nums">{String(v).padStart(2, "0")}</div>
@@ -49,6 +53,7 @@ export function CountdownBoxes() {
         </div>
       ))}
     </div>
+    </>
   );
 }
 

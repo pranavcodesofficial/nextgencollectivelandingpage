@@ -24,7 +24,11 @@ export function usePricing() {
   const c = useCountdown();
   const price = c.done && config.priceAfterEarlyBird ? config.priceAfterEarlyBird : config.price;
   const earlyBirdClosed = c.done && !config.priceAfterEarlyBird;
-  return { ...c, price, earlyBirdClosed };
+  const early = !c.done; // early-bird window still open
+  const nextPrice = config.priceAfterEarlyBird; // price after the deadline (struck-through while early)
+  // Day the higher price starts, e.g. "3 Dec" (IST)
+  const nextDay = new Date(new Date(config.earlyBirdEndsISO).getTime() + 1000).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+  return { ...c, price, earlyBirdClosed, early, nextPrice, nextDay };
 }
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");

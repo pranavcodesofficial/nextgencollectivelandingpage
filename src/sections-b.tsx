@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { config } from "./config";
-import { dayShort, fmtDate, inr, timeShort, useInView, usePricing, Reveal } from "./lib";
+import { fmtDate, inr, timeShort, useInView, usePricing, Reveal } from "./lib";
 import { A, CountdownBoxes, CountdownLine, CtaButton, InstagramIcon, NamePlate, Placeholder, igUrl, SectionHead, TrustChips } from "./ui";
 
 /* ═════════════════════ GLOBAL · DEV BANNER ═════════════════════ */
@@ -12,19 +12,27 @@ export function DevBanner() {
 
 /* ═════════════════════ GLOBAL · ANNOUNCEMENT BAR ═════════════════════ */
 export function AnnouncementBar() {
-  const { text, earlyBirdClosed, price } = usePricing();
+  const { early, price, nextPrice, nextDay } = usePricing();
+  const Y = "font-extrabold text-[#FFD23F]";
   return (
-    <div className="px-4 py-2 text-center text-xs font-bold leading-snug text-on-gold" style={{ background: "linear-gradient(180deg,#FFE47A,#FFD23F)" }}>
-      🔴 Registration closes soon — Live on {dayShort()} · {earlyBirdClosed
-        ? <>Early bird closed · {inr(price)}</>
-        : <>Early-bird price {inr(config.price)} ends in <span className="tabular-nums">{text}</span></>}
+    <div className="sticky top-0 z-40 whitespace-nowrap border-b border-white/10 bg-[#0A1230] px-3 py-2 text-center text-[11px] font-semibold leading-snug text-white md:static md:text-xs">
+      {early ? (
+        <>
+          <span className="hidden sm:inline">Early bird extended by popular demand · </span>
+          <span className="sm:hidden">Early bird extended · </span>
+          {nextPrice && <s className="text-white/45">{inr(nextPrice)}</s>} <span className={Y}>{inr(config.price)}</span> till 11:59 PM tonight
+          {nextPrice && <span className="hidden sm:inline"> · From {nextDay}: <span className={Y}>{inr(nextPrice)}</span></span>}
+        </>
+      ) : (
+        <>Early bird has ended · Seats now <span className={Y}>{inr(price)}</span></>
+      )}
     </div>
   );
 }
 
 /* ═════════════════════ GLOBAL · STICKY BOTTOM BAR ═════════════════════ */
 export function StickyBar() {
-  const { price, d, h, m, s, earlyBirdClosed } = usePricing();
+  const { price, d, h, m, s, early } = usePricing();
   const [pastHero, setPastHero] = useState(false);
   const [finalVisible, setFinalVisible] = useState(false);
   useEffect(() => {
@@ -49,10 +57,10 @@ export function StickyBar() {
         <div className="min-w-0">
           <div className="accent text-[22px] font-extrabold leading-none">{inr(price)}</div>
           <div className="mt-1 text-[11px] text-ink-muted-dark tabular-nums">
-            {earlyBirdClosed ? "Early bird closed" : <>⏳ Early-bird ends in <b className="text-white">{d}d {h}h {m}m {s}s</b></>}
+            {early ? <>⏳ Early bird ends in <b className="text-white">{d}d {h}h {m}m {s}s</b></> : "Seats open"}
           </div>
         </div>
-        <CtaButton small label={`Claim ${inr(price)} Seat →`} />
+        <CtaButton small label={early ? `Claim my ${inr(price)} seat →` : `Book my seat · ${inr(price)} →`} />
       </div>
     </div>
   );
@@ -62,7 +70,7 @@ export const StickySpacer = () => <div aria-hidden className="h-[84px] bg-navy m
 
 /* ═════════════════════ S9 · PRICE BLOCK ═════════════════════ */
 export function PriceBlock() {
-  const { price } = usePricing();
+  const { price, early } = usePricing();
   return (
     <section className="section section-dark !pt-4">
       <Reveal className="wrap">
@@ -70,9 +78,8 @@ export function PriceBlock() {
           <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-gold/20 blur-3xl" />
           {config.regularPrice && <p className="relative text-sm text-ink-muted-dark">Regular price <s>{inr(config.regularPrice)}</s></p>}
           <p className="relative mt-1 text-4xl font-extrabold">Today: <A>{inr(price)}</A></p>
-          <p className="relative mb-4 mt-2 text-xs font-bold tracking-[2px] text-ink-muted-dark">EARLY-BIRD ENDS IN</p>
-          <div className="relative"><CountdownBoxes /></div>
-          <CtaButton className="relative mt-6" label="Claim Early-Bird Seat →" />
+          <div className="relative mt-4"><CountdownBoxes /></div>
+          <CtaButton className="relative mt-6" label={early ? "Claim Early-Bird Seat →" : `Book my seat · ${inr(price)} →`} />
           <TrustChips className="relative mt-4" />
         </div>
       </Reveal>
@@ -339,7 +346,7 @@ export function Faq() {
 
 /* ═════════════════════ S15 · FINAL CLOSE ═════════════════════ */
 export function FinalClose() {
-  const { price } = usePricing();
+  const { price, early } = usePricing();
   const steps = [
     ["Book your seat", "takes under a minute on our secure checkout."],
     ["Join WhatsApp", "you'll get the Zoom link and reminders there."],
@@ -371,7 +378,7 @@ export function FinalClose() {
             {config.regularPrice && <s className="text-xl font-bold text-ink-muted-dark">{inr(config.regularPrice)}</s>}
           </div>
           <CountdownBoxes />
-          <CtaButton className="mt-6" label={config.priceAfterEarlyBird ? "Secure My Seat Before the Price Jumps →" : "Secure My Seat →"} />
+          <CtaButton className="mt-6" label={early && config.priceAfterEarlyBird ? "Secure My Seat Before the Price Jumps →" : "Secure My Seat →"} />
           <TrustChips className="mt-4" />
           <CountdownLine className="mt-4 text-ink-muted-dark" />
         </div>
