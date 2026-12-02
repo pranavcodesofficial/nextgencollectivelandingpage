@@ -109,7 +109,7 @@ export function ThankYou() {
     <div className="flex min-h-screen flex-col bg-navy">
       <main className="section-hero relative flex-1 overflow-hidden px-4 pb-16 pt-8">
         <div className="wrap relative text-center md:max-w-[520px]">
-          <img src="/brand/lockup-color-transparent-whitetext.png" alt="NextGen Collective" width={560} height={177} className="mx-auto h-10 w-auto" />
+          <img src="/brand/lockup-color-transparent-whitetext.webp" alt="NextGen Collective" width={560} height={177} className="mx-auto h-10 w-auto" />
 
           <div className="ty-check mx-auto mt-10 grid h-24 w-24 place-items-center rounded-full shadow-[0_0_60px_rgba(33,84,230,.55)]"
             style={{ background: "linear-gradient(160deg,#5B8CFF 0%,#2154E6 55%,#0E2A8C 100%)" }}>
@@ -177,7 +177,7 @@ function PolicyLayout({ title, children }: { title: string; children: ReactNode 
   return (
     <div className="min-h-screen bg-surface-light text-ink">
       <header className="bg-navy px-4 py-4">
-        <div className="mx-auto max-w-2xl"><Link to="/"><img src="/brand/lockup-color-transparent-whitetext.png" alt="NextGen Collective — home" width={560} height={177} className="h-9 w-auto" /></Link></div>
+        <div className="mx-auto max-w-2xl"><Link to="/"><img src="/brand/lockup-color-transparent-whitetext.webp" alt="NextGen Collective — home" width={560} height={177} className="h-9 w-auto" /></Link></div>
       </header>
       <main className="section-light mx-auto max-w-2xl px-4 py-10">
         <div className="mb-6 rounded-xl border border-amber-400 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">

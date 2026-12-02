@@ -23,7 +23,7 @@ export function Hero() {
         <div>
           {/* top row */}
           <div className="mb-6 flex items-center justify-between gap-2 pr-[64px] md:pr-16">
-            <img src="/brand/lockup-color-transparent-whitetext.png" alt="NextGen Collective" width={560} height={177} className="h-9 w-auto min-[380px]:h-10 md:h-12" />
+            <img src="/brand/lockup-color-transparent-whitetext.webp" alt="NextGen Collective" width={560} height={177} className="h-9 w-auto min-[380px]:h-10 md:h-12" />
             <span className="inline-flex items-center gap-2 rounded-full border border-danger/50 bg-danger/15 shrink-0 px-2.5 py-1.5 text-[10px] font-extrabold tracking-[1.2px]">
               <span className="live-dot" /> LIVE WEBINAR
             </span>

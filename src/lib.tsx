@@ -12,8 +12,9 @@ function subscribe(fn: (n: number) => void) {
 }
 
 export function useCountdown(targetISO = config.earlyBirdEndsISO) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => subscribe(setNow), []);
+  // During pre-render + hydration use the build timestamp so server and browser HTML match; real time right after.
+  const [now, setNow] = useState(() => (globalThis as { __PRERENDER_NOW?: number }).__PRERENDER_NOW ?? Date.now());
+  useEffect(() => { setNow(Date.now()); return subscribe(setNow); }, []);
   const ms = Math.max(0, new Date(targetISO).getTime() - now);
   const d = Math.floor(ms / 864e5), h = Math.floor((ms / 36e5) % 24), m = Math.floor((ms / 6e4) % 60), s = Math.floor((ms / 1e3) % 60);
   return { d, h, m, s, done: ms === 0, text: `${d}d ${h}h ${m}m ${s}s` };
@@ -72,7 +73,10 @@ export function RouteTracker() {
   const last = useRef<string | null>(null);
   useEffect(() => {
     if (last.current === pathname) return; // StrictMode double-effect guard
+    const first = last.current === null;
     last.current = pathname;
+    // index.html's <head> already sent the first PageView (pixel starts before the app loads)
+    if (first && (window as { __fbHeadPV?: boolean }).__fbHeadPV) return;
     track("PageView");
   }, [pathname]);
   return null;

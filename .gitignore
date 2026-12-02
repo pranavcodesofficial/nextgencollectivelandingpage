@@ -32,3 +32,4 @@ node_modules.nosync
 
 "node_modules 2"
 .claude/
+dist-ssr

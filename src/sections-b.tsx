@@ -115,7 +115,7 @@ export function Mentor() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <span className="chip !py-2"><img src="/brand/accord-white.png" alt="" width={18} height={18} className="h-[18px] w-auto" /> Founder, Accord HQ</span>
+                <span className="chip !py-2"><img src="/brand/accord-white.png" alt="" width={18} height={18} loading="lazy" decoding="async" className="h-[18px] w-auto" /> Founder, Accord HQ</span>
               </div>
               <a href={igUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#5B8CFF]/60 px-5 text-sm font-bold text-white transition hover:bg-white/5 sm:w-auto">
                 <InstagramIcon /> @{config.host.instagram} <span aria-hidden>→</span>
@@ -401,7 +401,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-navy px-4 py-10 text-center">
       <div className="wrap">
-        <img src="/brand/lockup-color-transparent-whitetext.png" alt="NextGen Collective" width={560} height={177} loading="lazy" className="mx-auto h-10 w-auto" />
+        <img src="/brand/lockup-color-transparent-whitetext.webp" alt="NextGen Collective" width={560} height={177} loading="lazy" className="mx-auto h-10 w-auto" />
         <nav aria-label="Legal" className="mt-6 flex flex-wrap justify-center gap-x-1 text-sm font-bold">
           {links.map(([to, l], i) => (
             <span key={to} className="flex items-center">
