@@ -18,7 +18,7 @@ export const config = {
   platform: "Live on Zoom",
   language: "Tamil",
   price: 199,
-  regularPrice: null as number | null, // only set if a real higher price exists and will actually be charged later
+  regularPrice: 999 as number | null, // struck-through reference price; null hides it
   earlyBirdEndsISO: EARLY_BIRD_DEADLINE, // set via the constant above
   priceAfterEarlyBird: 299 as number | null, // e.g. 299 – once decided. Null → "Early bird closed" after 1 Dec
   seatsCap: null as number | null, // e.g. 300 – enables the "seats left" bar only when set

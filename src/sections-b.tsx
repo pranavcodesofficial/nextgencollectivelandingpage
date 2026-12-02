@@ -24,7 +24,7 @@ export function AnnouncementBar() {
           {nextPrice && <span className="hidden sm:inline"> · From {nextDay}: <span className={Y}>{inr(nextPrice)}</span></span>}
         </>
       ) : (
-        <>🔴 Live on {dayShort()} · Grab your seat at <span className={Y}>{inr(price)}</span></>
+        <>🔥 Seats filling fast · {config.regularPrice && <><s className="opacity-50">{inr(config.regularPrice)}</s> </>}<span className={Y}>{inr(price)}</span><span className="hidden sm:inline"> · Live on {dayShort()}, {timeShort()}</span></>
       )}
     </div>
   );
@@ -293,7 +293,7 @@ export function Guarantee() {
         <p className="kicker mb-3 mt-6">Zero-risk promise</p>
         <h2 className="h2">Learn something new — or get <A>every rupee back</A></h2>
         <p className="sub-light mt-3 text-[15px] leading-relaxed">
-          If you attend the full webinar and feel we didn't teach you anything new, ask for a full refund within {config.refundDays} days of your purchase, as per our <Link to="/refund-policy" className="font-bold text-blue-light underline">Refund Policy</Link>. You risk nothing.
+          Attend the full live webinar. If you feel you didn't learn anything new, message us within {config.refundDays} days of the webinar and we'll refund your full payment, as per our <Link to="/refund-policy" className="font-bold text-blue-light underline">Refund Policy</Link>.
         </p>
         <CtaButton className="mt-6" label={`Try It Risk-Free for ${inr(price)} →`} />
         <TrustChips className="mt-4" />
@@ -305,16 +305,20 @@ export function Guarantee() {
 /* ═════════════════════ S14 · FAQ ═════════════════════ */
 export function Faq() {
   const faqs: [string, React.ReactNode][] = [
-    ["How will I get the webinar link?", "After you register, you'll be added to our WhatsApp group, where the Zoom link and reminders are shared before the webinar."],
+    ["How will I get the webinar link?", "Right after payment you'll land on a confirmation page with our WhatsApp community link. Join it: the Zoom link and reminders are shared there and sent to your email before the webinar."],
+    ["When is the webinar, and how long is it?", `${fmtDate({ weekday: "long" })}, ${fmtDate({ day: "numeric" })} ${fmtDate({ month: "long" })}, ${timeShort()}, live on Zoom. It runs for about ${config.durationLabel}, including live Q&A.`],
+    ["I'm a student. Is this for me?", "Yes. You'll learn a skill businesses actually pay for, and you can start building it alongside college."],
     ["I have zero knowledge of AI. Can I join?", "Yes. We start from the absolute basics and explain everything simply, in Tamil."],
     ["In which language is the webinar?", "Tamil, with technical terms in English where needed."],
     ["I have a full-time job. Can I really do this?", "Yes. The model is designed to run alongside a job, in a few focused hours a week."],
     ["Do I need to know coding?", "No. Everything uses no-code tools."],
     ["Is this a get-rich-quick scheme?", "No. It's a real skill that takes effort to apply. We show you how the model works, and results depend on you."],
-    ["What do I need to attend?", "A phone or laptop with internet, and Zoom installed."],
+    ["What do I need to attend?", "A phone or laptop with a stable internet connection and the Zoom app. A laptop is better if you want to follow along."],
+    ["Is the payment secure?", "Yes. Payments go through Razorpay, India's trusted payment gateway, by UPI, card or net banking. We never see your card details."],
+    ["I paid but didn't see the WhatsApp link. What now?", <>Message us on WhatsApp at <b className="text-white">{config.supportWhatsApp}</b> or email <b className="text-white">{config.supportEmail}</b> with your payment ID and we'll add you.</>],
     ["Will there be a recording?", config.recordingAnswer],
     ["What if I don't find it useful?", config.refundDays
-      ? <>See our <Link to="/refund-policy" className="font-bold text-gold underline">{config.refundDays}-day refund policy</Link>.</>
+      ? <>Attend the full live webinar. If you feel you didn't learn anything new, message us within {config.refundDays} days of the webinar for a full refund. Details in our <Link to="/refund-policy" className="font-bold text-gold underline">refund policy</Link>.</>
       : <>See our <Link to="/refund-policy" className="font-bold text-gold underline">refund policy</Link>.</>],
   ];
   const [open, setOpen] = useState(0);
@@ -385,7 +389,7 @@ export function FinalClose() {
 
         {config.refundDays && (
           <div className="mt-4 rounded-2xl border border-success/40 bg-success/15 px-4 py-3 text-center text-sm font-bold text-white">
-            🛡 {config.refundDays}-day 100% money-back guarantee · zero risk
+            🛡 {config.refundDays}-day money-back guarantee · attend live, learn nothing new, get a full refund
           </div>
         )}
       </div>

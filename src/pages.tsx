@@ -94,7 +94,7 @@ export function ThankYou() {
     try { already = sessionStorage.getItem("ng_purchase_tracked") === "1"; } catch { /* storage blocked */ }
     if (already) return;
     // Pixel script may still be loading – fbq queues the call either way.
-    if (track("Purchase", { value: config.price, currency: "INR", content_name: "NextGen AI Masterclass" })) {
+    if (track("Purchase", { value: Date.now() >= new Date(config.earlyBirdEndsISO).getTime() && config.priceAfterEarlyBird ? config.priceAfterEarlyBird : config.price, currency: "INR", content_name: "NextGen AI Masterclass" })) {
       try { sessionStorage.setItem("ng_purchase_tracked", "1"); } catch { /* ignore */ }
     }
   }, []);
@@ -257,15 +257,15 @@ export function RefundPolicy() {
       {config.refundDays ? (
         <>
           <h2>{config.refundDays}-day money-back guarantee</h2>
-          <p>If you attend the full live webinar and feel we didn't teach you anything new, you can ask for a full refund within {config.refundDays} days of your purchase.</p>
+          <p>If you attend the full live webinar and feel we didn't teach you anything new, you can ask for a full refund within {config.refundDays} days of the webinar.</p>
           <h2>How to request a refund</h2>
           <ul>
-            <li>Contact us within {config.refundDays} days of purchase with your name, phone number and payment ID. <Contact /></li>
+            <li>Contact us within {config.refundDays} days of the webinar with your name, phone number and payment ID. <Contact /></li>
             <li>Approved refunds are made to the original payment method within 5–7 working days. Your bank may take longer to show it.</li>
           </ul>
           <h2>When refunds don't apply</h2>
           <ul>
-            <li>Requests made after {config.refundDays} days of purchase.</li>
+            <li>Requests made more than {config.refundDays} days after the webinar.</li>
             <li>If you did not attend the live webinar, unless we cancelled or rescheduled it.</li>
           </ul>
         </>
