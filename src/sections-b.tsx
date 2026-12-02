@@ -55,9 +55,9 @@ export function StickyBar() {
       className={`fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-navy/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-300 md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}>
       <div className="mx-auto flex max-w-[480px] items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="accent text-[22px] font-extrabold leading-none">{inr(price)}</div>
+          <div className="flex items-baseline gap-2"><span className="accent text-[22px] font-extrabold leading-none">{inr(price)}</span>{config.regularPrice && <s className="text-sm font-bold text-ink-muted-dark/80">{inr(config.regularPrice)}</s>}</div>
           <div className="mt-1 text-[11px] text-ink-muted-dark tabular-nums">
-            {early ? <>⏳ Early bird ends in <b className="text-white">{d}d {h}h {m}m {s}s</b></> : "Seats open"}
+            {early ? <>⏳ Early bird ends in <b className="text-white">{d}d {h}h {m}m {s}s</b></> : <span className="inline-flex items-center gap-1.5 font-bold text-white"><span className="live-dot" />Last few seats left</span>}
           </div>
         </div>
         <CtaButton small label={early ? `Claim my ${inr(price)} seat →` : `Book my seat · ${inr(price)} →`} />
