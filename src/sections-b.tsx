@@ -24,7 +24,7 @@ export function AnnouncementBar() {
           {nextPrice && <span className="hidden sm:inline"> · From {nextDay}: <span className={Y}>{inr(nextPrice)}</span></span>}
         </>
       ) : (
-        <>🔥 Seats filling fast · {config.regularPrice && <><s className="opacity-50">{inr(config.regularPrice)}</s> </>}<span className={Y}>{inr(price)}</span><span className="hidden sm:inline"> · Live on {dayShort()}, {timeShort()}</span></>
+        <><span className="live-dot mr-1 inline-block align-middle" /><b className="text-[#DC2626]">LIVE</b> · Seats filling fast · <span className={Y}>{inr(price)}</span>{config.regularPrice && <> <s className="opacity-50">{inr(config.regularPrice)}</s></>}<span className="hidden sm:inline"> · Live on {dayShort()}, {timeShort()}</span></>
       )}
     </div>
   );
