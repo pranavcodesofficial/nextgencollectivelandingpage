@@ -14,7 +14,7 @@ const webp = { quality: 78, effort: 6 };
 // Brightening for the dark studio shots (lifts shadows + midtones, keeps the mood)
 const brighten = (img) => img.modulate({ brightness: 1.6, saturation: 1.04 }).linear(1.05, 8);
 // Hero: studio shot, hand on chin, looking at camera
-await sharp(P + "hero-white.jpg").extract({ left: 30, top: 250, width: 840, height: 990 }).modulate({ brightness: 1.12, saturation: 1.03 }).resize(720).webp(webp).toFile("public/img/pranav-hero.webp");
+await brighten(sharp(P + "1.jpg").extract({ left: 150, top: 330, width: 1050, height: 1240 })).resize(720).webp(webp).toFile("public/img/pranav-hero.webp");
 // Mentor portrait: sofa shot, black letterbox bars removed, 4:5 crop
 await sharp(P + "8.webp").extract({ left: 0, top: 400, width: 1038, height: 1297 }).resize(800).webp(webp).toFile("public/img/pranav-portrait.webp");
 // Agenda module 3 (live build) – Pranav at the laptop

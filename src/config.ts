@@ -42,7 +42,7 @@ export const config = {
     // Reel thumbnails in /public/ig/ + their URLs. Empty list hides the grid.
     reels: [] as { img: string; url: string }[], // e.g. { img: "/ig/reel1.jpg", url: "https://www.instagram.com/reel/..." }
     verified: true,
-    photo: "/img/pranav-hero.webp",
+    photo: "/img/pranav-hero.webp?v=2",
     portrait: "/img/pranav-portrait.webp",
     video: "/video/broll.mp4", // muted b-roll loop in the mentor section; "" to hide
     videoPoster: "/img/broll-poster.webp",
