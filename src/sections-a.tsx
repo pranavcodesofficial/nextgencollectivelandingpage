@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { config } from "./config";
-import { dateLong, inr, timeShort, track, useInView, usePricing, Reveal } from "./lib";
-import { A, Check, CountdownLine, Cross, CtaButton, NamePlate, Placeholder, SectionHead, TrustChips } from "./ui";
+import { dateLong, dayShort, inr, timeShort, track, useInView, usePricing, Reveal } from "./lib";
+import { A, Check, CountdownLine, Cross, CtaButton, NamePlate, Placeholder, SectionHead } from "./ui";
 
 /* ═════════════════════ S1 · HERO ═════════════════════ */
 export function Hero() {
@@ -66,11 +66,16 @@ export function Hero() {
               </>
             )}
           </div>
+          {!early && (
+            <p className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-white md:justify-start">
+              <span className="live-dot" /> Last few seats left · Live on {dayShort()}
+            </p>
+          )}
 
           <div className="mt-5" id="hero-cta-wrap">
             <CtaButton label={early ? `Claim my ${inr(price)} seat →` : `Book my seat · ${inr(price)} →`} />
           </div>
-          <TrustChips className="mt-4 !justify-start" />
+          <p className="mt-3 text-center text-xs text-ink-muted-dark md:text-left">Secure payment · {config.refundDays}-day money-back guarantee</p>
 
           {showSeats && (
             <div className="card-dark mt-5 !bg-navy/60 backdrop-blur">
