@@ -408,3 +408,31 @@ export function Stack() {
     </section>
   );
 }
+
+/* ═════════════════════ S1b · WATCH (tap-to-play ad video) ═════════════════════ */
+// Only the poster loads with the page; the 4.8 MB video downloads when someone taps play.
+export function WatchVideo() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section className="section section-dark !py-10">
+      <div className="wrap text-center">
+        <p className="kicker mb-2">Watch first · 46 sec</p>
+        <h2 className="h2">Is this webinar <A>for you?</A></h2>
+        <div className="relative mx-auto mt-6 aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-3xl border border-white/10 bg-navy shadow-[0_20px_60px_rgba(0,0,0,.5)]">
+          {playing ? (
+            <video src="/video/ad.mp4" poster="/img/ad-poster.webp" controls autoPlay playsInline preload="auto" className="h-full w-full object-cover"
+              onPlay={() => track("ViewContent", { content_name: "ad_video" })} />
+          ) : (
+            <button type="button" onClick={() => setPlaying(true)} aria-label="Play the 46-second video" className="group absolute inset-0">
+              <img src="/img/ad-poster.webp" alt="" width={540} height={960} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/15">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-gold text-2xl text-on-gold shadow-[0_8px_30px_rgba(255,210,63,.5)]">▶</span>
+              </span>
+              <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-white">🔊 0:46</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

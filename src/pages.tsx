@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { config } from "./config";
 import { dateLong, timeShort, track, usePageMeta, webinarDate } from "./lib";
-import { Agenda, BeHonest, Comparison, Hero, Myths, PictureDecember, Stack, WhoFor } from "./sections-a";
+import { Agenda, BeHonest, Comparison, Hero, Myths, PictureDecember, Stack, WatchVideo, WhoFor } from "./sections-a";
 import { AnnouncementBar, Community, DevBanner, DISCLAIMER, Faq, FinalClose, Footer, Guarantee, Mentor, PriceBlock, StickyBar, StickySpacer, Testimonials } from "./sections-b";
 
 const usePageTitle = (t: string) => useEffect(() => { document.title = t; window.scrollTo(0, 0); }, [t]);
@@ -16,6 +16,7 @@ export function Landing() {
       <AnnouncementBar />
       <main>
         <Hero />
+        <WatchVideo />
         <BeHonest />
         <Myths />
         <PictureDecember />
