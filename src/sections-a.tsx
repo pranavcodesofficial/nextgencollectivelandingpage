@@ -416,8 +416,8 @@ export function WatchVideo() {
   return (
     <section className="section section-dark !py-10">
       <div className="wrap text-center">
-        <p className="kicker mb-2">Watch first · 46 sec</p>
-        <h2 className="h2">Is this webinar <A>for you?</A></h2>
+        <p className="kicker mb-2">Watch before you book</p>
+        <h2 className="h2">See exactly what you'll learn, <A>in 46 seconds</A></h2>
         <div className="relative mx-auto mt-6 aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-3xl border border-white/10 bg-navy shadow-[0_20px_60px_rgba(0,0,0,.5)]">
           {playing ? (
             <video src="/video/ad.mp4" poster="/img/ad-poster.webp" controls autoPlay playsInline preload="auto" className="h-full w-full object-cover"
